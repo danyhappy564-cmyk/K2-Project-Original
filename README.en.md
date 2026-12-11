@@ -5,7 +5,9 @@
 
 # K2-Project-Original
 
-A Daewoo K2 rifle mod for SPT (Single Player Tarkov) 4.1.
+A Daewoo K2 rifle mod for SPT (Single Player Tarkov).
+
+**Current target: SPT 5.0**
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-후원하기-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/real_feels)
 
@@ -28,14 +30,14 @@ Changes are listed in the [release notes](release-notes/v1.0.0.md).
 
 ## Installation
 
-1. Download `K2-Project-Original-<버전>.zip` (version) from the release.
+1. Download `K2-Project-Original-<version>.zip` from the release.
 2. If an older version is installed, delete the `SPT_Runtime/user/mods/K2-Project-Original` folder.
 3. Copy the ZIP's `SPT_Runtime` folder directly into your SPT installation folder and overwrite.
 4. Restart the server and game.
 
 ## Changelog
 
-The full changelog (1 entry) is in the [`changelog/`](changelog/) folder, 10 per file (higher number = newer, latest: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). Per-release summaries: [Releases](../../releases).
+The full changelog (2 entries) is in the [`changelog/`](changelog/) folder, 10 per file (higher number = newer, latest: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). Per-release summaries: [Releases](../../releases).
 
 ## Donate
 

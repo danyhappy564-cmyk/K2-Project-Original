@@ -7,8 +7,8 @@ public record ModMetadata : IModMetadata
     public string ModGuid { get; init; } = "com.rf.k2projectoriginal";
     public string Name { get; init; } = "K2-Project-Original";
     public string Author { get; init; } = "R_F";
-    public SemanticVersioning.Version Version { get; init; } = new("1.0.0");
-    public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.0");
+    public SemanticVersioning.Version Version { get; init; } = new("2.0.0");
+    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
     public string License { get; init; } = "All rights reserved";
     public bool HasPrepatcher { get; init; } = false;
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } = [];

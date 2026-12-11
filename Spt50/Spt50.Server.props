@@ -1,0 +1,47 @@
+<Project>
+  <!-- SPT 5.0 server mods: common build settings. Compiles against SPT's NuGet references, no server install needed. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/obj/**;**/bin/**;Spt50/**;client/**;Client/**;tests/**;release/**;Build/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="5.0.0-pre.*" ExcludeAssets="runtime" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.0-pre.*" ExcludeAssets="runtime" />
+    <PackageReference Include="SPTushonka.Reflection" Version="5.0.0-pre.*" ExcludeAssets="runtime" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0-pre.*" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!--
+    Every Release build writes release/<PackageName or AssemblyName>-<version>.zip, laid out to be extracted straight into the SPT folder.
+      ModDir          folder under SPT_Runtime/user/mods (default: the assembly name)
+      <ModFile/>      extra files, kept in their relative folder (config/config.jsonc -> <mod>/config/config.jsonc), or placed at Link
+      ClientProject   the mod's client project, built along and placed in ClientDir (default: BepInEx/plugins)
+    Skip with -p:SkipPackage=true.
+  -->
+  <Target Name="Spt50ServerPackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' AND '$(SkipPackage)' != 'true'">
+    <PropertyGroup>
+      <ModDir Condition="'$(ModDir)' == ''">$(AssemblyName)</ModDir>
+      <PackageName Condition="'$(PackageName)' == ''">$(AssemblyName)</PackageName>
+      <ClientDir Condition="'$(ClientDir)' == ''">BepInEx/plugins</ClientDir>
+      <_Spt50Stage>$(MSBuildProjectDirectory)/obj/package/</_Spt50Stage>
+      <_Spt50Out>$(MSBuildThisFileDirectory)../release/</_Spt50Out>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_Spt50Stage)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(_Spt50Stage)SPT_Runtime/user/mods/$(ModDir)" />
+    <Copy SourceFiles="@(ModFile)" Condition="'%(ModFile.Link)' == ''" DestinationFolder="$(_Spt50Stage)SPT_Runtime/user/mods/$(ModDir)/%(ModFile.RelativeDir)" />
+    <Copy SourceFiles="@(ModFile)" Condition="'%(ModFile.Link)' != ''" DestinationFiles="$(_Spt50Stage)SPT_Runtime/user/mods/$(ModDir)/%(ModFile.Link)" />
+    <MSBuild Condition="'$(ClientProject)' != ''" Projects="$(ClientProject)" Targets="Restore" Properties="Configuration=Release;SkipPackage=true;_RestoreRun=$([System.Guid]::NewGuid())" />
+    <MSBuild Condition="'$(ClientProject)' != ''" Projects="$(ClientProject)" Targets="Build" Properties="Configuration=Release;SkipPackage=true">
+      <Output TaskParameter="TargetOutputs" ItemName="_Spt50Client" />
+    </MSBuild>
+    <Copy SourceFiles="@(_Spt50Client)" DestinationFolder="$(_Spt50Stage)$(ClientDir)" />
+    <MakeDir Directories="$(_Spt50Out)" />
+    <ZipDirectory SourceDirectory="$(_Spt50Stage)" DestinationFile="$(_Spt50Out)$(PackageName)-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>

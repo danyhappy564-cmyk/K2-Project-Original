@@ -5,7 +5,9 @@
 
 # K2-Project-Original
 
-SPT(Single Player Tarkov) 4.1용 대우 K2 소총 모드입니다.
+SPT(Single Player Tarkov)용 대우 K2 소총 모드입니다.
+
+**현재 기준 SPT 5.0**
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-후원하기-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/real_feels)
 
@@ -35,7 +37,7 @@ SPT(Single Player Tarkov) 4.1용 대우 K2 소총 모드입니다.
 
 ## 변경 이력
 
-전체 변경 이력 1개는 [`changelog/`](changelog/) 폴더에 10개씩 나눠 있습니다 (번호가 클수록 최신, 최신 파일: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). 릴리즈별 요약은 [Releases](../../releases).
+전체 변경 이력 2개는 [`changelog/`](changelog/) 폴더에 10개씩 나눠 있습니다 (번호가 클수록 최신, 최신 파일: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). 릴리즈별 요약은 [Releases](../../releases).
 
 ## 후원
 
