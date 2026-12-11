@@ -163,10 +163,31 @@ public sealed class K2Mod(CustomItemService customItems, TemplateTable templates
                     throw new InvalidDataException($"[K2] 복제 원본 없음: {def.ItemTplToClone} ({Path.GetFileName(file)})");
                 if (templates.Items.ContainsKey(def.NewId))
                     throw new InvalidDataException($"[K2] 아이템 ID 충돌(중복 설치?): {def.NewId}");
+                // 서버는 OverrideProperties 객체의 값을 전부 덮어쓴다: JSON에 안 적은 int 칸(Width·Height·StackMaxSize 등)이
+                // 0으로 덮여 칸 크기 0x0 → 인벤토리 아이콘이 빈 그림이 됐다. 그래서 덮어쓰기 없이 만든 뒤, JSON에 적힌 칸만 얹는다.
+                var raw = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file))?["overrideProperties"] as System.Text.Json.Nodes.JsonObject;
+                def.OverrideProperties = null;
                 var result = customItems.CreateItemFromClone(def, Assembly.GetExecutingAssembly());
                 if (!result.Success)
                     throw new InvalidOperationException($"[K2] 등록 실패 {def.NewId}: {string.Join("; ", result.Errors)}");
+                if (raw != null) ApplyOverrides(def.NewId.ToString(), raw);
+                var made = Item(def.NewId.ToString()).Properties;
+                if (made.Width <= 0 || made.Height <= 0 || made.StackMaxSize <= 0)
+                    throw new InvalidDataException($"[K2] 만든 아이템 칸 크기·스택이 0: {def.NewId} {made.Width}x{made.Height} 스택 {made.StackMaxSize}");
             }
+        }
+        // 지금 속성을 JSON으로 만든 뒤 적힌 칸만 바꿔 다시 읽는다(이름은 대소문자 무시로 맞춤)
+        void ApplyOverrides(string id, System.Text.Json.Nodes.JsonObject raw)
+        {
+            var item = Item(id);
+            var node = System.Text.Json.Nodes.JsonNode.Parse(json.Serialize(item.Properties)!)!.AsObject();
+            foreach (var (k, v) in raw)
+            {
+                var key = node.Select(p => p.Key).FirstOrDefault(n => string.Equals(n, k, StringComparison.OrdinalIgnoreCase)) ?? k;
+                node[key] = v?.DeepClone();
+            }
+            item.Properties = json.Deserialize<TemplateItemProperties>(node.ToJsonString())
+                ?? throw new InvalidDataException($"[K2] 속성 다시 읽기 실패: {id}");
         }
         void CheckPrefabs(params string[] ids)
         {
