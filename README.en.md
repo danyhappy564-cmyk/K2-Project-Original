@@ -9,6 +9,8 @@ A Daewoo K2 rifle mod for SPT (Single Player Tarkov).
 
 **Current target: SPT 5.0**
 
+On SPT 4.1, use the [previous release (1.0.0)](https://github.com/danyhappy564-cmyk/K2-Project-Original/releases/tag/1.0.0). Its source is on the [`4.1` branch](https://github.com/danyhappy564-cmyk/K2-Project-Original/tree/refs/heads/4.1).
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-후원하기-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/real_feels)
 
 If you enjoy the mod, please consider a donation: https://buymeacoffee.com/real_feels

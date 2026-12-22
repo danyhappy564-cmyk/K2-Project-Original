@@ -9,6 +9,8 @@ SPT(Single Player Tarkov)용 대우 K2 소총 모드입니다.
 
 **현재 기준 SPT 5.0**
 
+SPT 4.1을 쓰시면 [이전 판(1.0.0)](https://github.com/danyhappy564-cmyk/K2-Project-Original/releases/tag/1.0.0)을 받으십시오. 소스는 [`4.1` 브랜치](https://github.com/danyhappy564-cmyk/K2-Project-Original/tree/refs/heads/4.1)에 있습니다.
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-후원하기-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/real_feels)
 
 모드가 마음에 드셨다면 후원으로 응원해 주세요: https://buymeacoffee.com/real_feels
