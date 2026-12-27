@@ -11,9 +11,9 @@ SPT(Single Player Tarkov)용 대우 K2 소총 모드입니다.
 
 SPT 4.1을 쓰시면 [이전 판(1.0.0)](https://github.com/danyhappy564-cmyk/K2-Project-Original/releases/tag/1.0.0)을 받으십시오. 소스는 [`4.1` 브랜치](https://github.com/danyhappy564-cmyk/K2-Project-Original/tree/refs/heads/4.1)에 있습니다.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-후원하기-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/real_feels)
+[![후원하기 (국내 결제)](https://img.shields.io/badge/후원하기-국내%20결제-FFDD00)](https://litt.ly/realfeels)
 
-모드가 마음에 드셨다면 후원으로 응원해 주세요: https://buymeacoffee.com/real_feels
+모드가 마음에 드셨다면 후원으로 응원해 주세요: https://litt.ly/realfeels (해외 결제 아님 · 국내)
 
 ## 구성
 
@@ -39,11 +39,11 @@ SPT 4.1을 쓰시면 [이전 판(1.0.0)](https://github.com/danyhappy564-cmyk/K2
 
 ## 변경 이력
 
-전체 변경 이력 2개는 [`changelog/`](changelog/) 폴더에 10개씩 나눠 있습니다 (번호가 클수록 최신, 최신 파일: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). 릴리즈별 요약은 [Releases](../../releases).
+전체 변경 이력 3개는 [`changelog/`](changelog/) 폴더에 10개씩 나눠 있습니다 (번호가 클수록 최신, 최신 파일: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). 릴리즈별 요약은 [Releases](../../releases).
 
 ## 후원
 
-모드 제작을 응원해 주시려면 [Buy Me a Coffee](https://buymeacoffee.com/real_feels)에서 후원할 수 있습니다.
+모드 제작을 응원해 주시려면 [후원 페이지](https://litt.ly/realfeels)(국내 결제)에서 후원할 수 있습니다.
 
 ## 라이선스
 

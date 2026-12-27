@@ -11,9 +11,9 @@ A Daewoo K2 rifle mod for SPT (Single Player Tarkov).
 
 On SPT 4.1, use the [previous release (1.0.0)](https://github.com/danyhappy564-cmyk/K2-Project-Original/releases/tag/1.0.0). Its source is on the [`4.1` branch](https://github.com/danyhappy564-cmyk/K2-Project-Original/tree/refs/heads/4.1).
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-후원하기-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/real_feels)
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FFDD00?logo=kofi&logoColor=black)](https://ko-fi.com/real_feels)
 
-If you enjoy the mod, please consider a donation: https://buymeacoffee.com/real_feels
+If you enjoy the mod, please consider a donation: https://ko-fi.com/real_feels
 
 ## Contents
 
@@ -39,11 +39,11 @@ Changes are listed in the [release notes](release-notes/v1.0.0.md).
 
 ## Changelog
 
-The full changelog (2 entries) is in the [`changelog/`](changelog/) folder, 10 per file (higher number = newer, latest: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). Per-release summaries: [Releases](../../releases).
+The full changelog (3 entries) is in the [`changelog/`](changelog/) folder, 10 per file (higher number = newer, latest: [`CHANGELOG-001.md`](changelog/CHANGELOG-001.md)). Per-release summaries: [Releases](../../releases).
 
 ## Donate
 
-To support mod development, you can donate through [Buy Me a Coffee](https://buymeacoffee.com/real_feels).
+To support mod development, you can donate through [Ko-fi](https://ko-fi.com/real_feels).
 
 ## License
 
